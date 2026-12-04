@@ -1,0 +1,437 @@
+{
+  "title": "Jangan Basuh Telur",
+  "total": 76.0,
+  "hook": [
+    "TELUR TAK BOLEH",
+    "BASUH?!"
+  ],
+  "follow_at": 72.8,
+  "shake": [
+    2,
+    7.44
+  ],
+  "bgm_volume": 0.16,
+  "scene_first_words": [
+    0,
+    17,
+    25,
+    38,
+    52,
+    65,
+    75,
+    87,
+    102,
+    116,
+    132,
+    140,
+    155,
+    163
+  ],
+  "stickers": [
+    [
+      "SALAH!",
+      7.44,
+      "red",
+      1,
+      "buzz"
+    ],
+    [
+      "BERIBU-RIBU LIANG",
+      15.9,
+      "yellow",
+      2,
+      "pop"
+    ],
+    [
+      "BLOOM / KUTIKEL",
+      22.7,
+      "yellow",
+      3,
+      "pop"
+    ],
+    [
+      "KUMAN TAK BOLEH MASUK",
+      27.9,
+      "green",
+      4,
+      "pop"
+    ],
+    [
+      "LAPISAN HILANG!",
+      34.45,
+      "red",
+      5,
+      "buzz"
+    ],
+    [
+      "KUMAN MERESAP MASUK",
+      37.25,
+      "red",
+      6,
+      "pop"
+    ],
+    [
+      "AIR SEJUK = LAGI TERUK",
+      41.55,
+      "blue",
+      7,
+      "buzz"
+    ],
+    [
+      "✔ LAP KERING JE",
+      49.34,
+      "green",
+      8,
+      "ding"
+    ],
+    [
+      "✔ BASUH TIME NAK MASAK",
+      53.18,
+      "green",
+      9,
+      "ding"
+    ],
+    [
+      "TIRUS KE BAWAH ↓",
+      59.34,
+      "yellow",
+      10,
+      "pop"
+    ],
+    [
+      "✖ JANGAN KAT PINTU",
+      61.5,
+      "red",
+      11,
+      "buzz"
+    ],
+    [
+      "KOMEN KAT BAWAH!",
+      71.66,
+      "yellow",
+      13,
+      "pop"
+    ]
+  ],
+  "keywords": [
+    "telur",
+    "basuh",
+    "rajin",
+    "rosak",
+    "liang",
+    "halus",
+    "pelindung",
+    "bloom",
+    "kutikel",
+    "salmonella",
+    "kuman",
+    "hilang",
+    "gosok",
+    "terbuka",
+    "meresap",
+    "sejuk",
+    "mengecut",
+    "kotor",
+    "lap",
+    "kering",
+    "tisu",
+    "masak",
+    "suam",
+    "tirus",
+    "bawah",
+    "pintu",
+    "berubah",
+    "komen",
+    "follow",
+    "beribu-ribu",
+    "patutlah"
+  ],
+  "fx": {
+    "1": [
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.3,
+            0.6
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.43,
+            0.323
+          ],
+          [
+            0.604,
+            0.323
+          ]
+        ]
+      },
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.417,
+            0.727
+          ],
+          [
+            0.578,
+            0.727
+          ]
+        ],
+        "size": [
+          0.095,
+          0.065
+        ],
+        "period": 2.0
+      },
+      {
+        "type": "drops",
+        "at": [
+          [
+            0.66,
+            0.72
+          ]
+        ],
+        "color": "#9fd8f5"
+      }
+    ],
+    "3": [
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.58,
+            0.36
+          ],
+          [
+            0.45,
+            0.5
+          ]
+        ]
+      }
+    ],
+    "4": [
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.72,
+            0.45
+          ],
+          [
+            0.62,
+            0.52
+          ]
+        ]
+      }
+    ],
+    "5": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.4375,
+            0.433
+          ],
+          [
+            0.536,
+            0.433
+          ]
+        ]
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.3,
+            0.45
+          ],
+          [
+            0.68,
+            0.34
+          ],
+          [
+            0.6,
+            0.52
+          ]
+        ]
+      }
+    ],
+    "6": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.39,
+            0.193
+          ]
+        ]
+      },
+      {
+        "type": "shards",
+        "at": [
+          0.6,
+          0.47
+        ]
+      }
+    ],
+    "7": [
+      {
+        "type": "drops",
+        "at": [
+          [
+            0.26,
+            0.3
+          ],
+          [
+            0.2,
+            0.56
+          ],
+          [
+            0.33,
+            0.14
+          ]
+        ]
+      }
+    ],
+    "8": [
+      {
+        "type": "shake",
+        "amp": 4,
+        "every": 0.12,
+        "axis": "x"
+      }
+    ],
+    "9": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.4,
+            0.345
+          ],
+          [
+            0.585,
+            0.345
+          ]
+        ]
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.66,
+            0.47
+          ]
+        ]
+      }
+    ],
+    "10": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.404,
+            0.286
+          ],
+          [
+            0.594,
+            0.286
+          ]
+        ]
+      },
+      {
+        "type": "steam",
+        "at": [
+          [
+            0.37,
+            0.55
+          ],
+          [
+            0.82,
+            0.55
+          ]
+        ]
+      }
+    ],
+    "11": [
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.3,
+            0.55
+          ],
+          [
+            0.7,
+            0.55
+          ]
+        ]
+      }
+    ],
+    "12": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.4,
+            0.352
+          ],
+          [
+            0.505,
+            0.352
+          ]
+        ]
+      },
+      {
+        "type": "ping",
+        "at": [
+          0.73,
+          0.58
+        ]
+      }
+    ],
+    "13": [
+      {
+        "type": "shake",
+        "amp": 5,
+        "every": 0.18,
+        "axis": "y"
+      }
+    ],
+    "14": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.41,
+            0.39
+          ],
+          [
+            0.62,
+            0.39
+          ]
+        ]
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.09,
+            0.26
+          ],
+          [
+            0.2,
+            0.2
+          ]
+        ]
+      }
+    ]
+  }
+}

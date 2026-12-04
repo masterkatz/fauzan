@@ -1,0 +1,474 @@
+{
+  "title": "Kenapa Bawang Buat Menangis",
+  "total": 76.4,
+  "hook": [
+    "KENAPA BAWANG",
+    "BUAT MENANGIS?!"
+  ],
+  "follow_at": 73.2,
+  "shake": [
+    2,
+    7.6
+  ],
+  "bgm_volume": 0.16,
+  "scene_first_words": [
+    0,
+    12,
+    19,
+    28,
+    41,
+    55,
+    64,
+    94,
+    108,
+    122,
+    134,
+    147,
+    156
+  ],
+  "stickers": [
+    [
+      "BAWANG SERANG!",
+      7.6,
+      "red",
+      1,
+      "buzz"
+    ],
+    [
+      "BAHAN SULFUR",
+      10.96,
+      "yellow",
+      2,
+      "pop"
+    ],
+    [
+      "SEL PECAH!",
+      14.88,
+      "red",
+      3,
+      "pop"
+    ],
+    [
+      "GAS PEDIH!",
+      24.8,
+      "red",
+      4,
+      "buzz"
+    ],
+    [
+      "TERUS MASUK MATA",
+      27.8,
+      "red",
+      5,
+      "pop"
+    ],
+    [
+      "AIR MATA = PERTAHANAN",
+      38.88,
+      "blue",
+      6,
+      "pop"
+    ],
+    [
+      "1. SEJUKKAN DULU",
+      43.52,
+      "green",
+      7,
+      "ding"
+    ],
+    [
+      "2. PISAU TAJAM",
+      50.24,
+      "green",
+      8,
+      "ding"
+    ],
+    [
+      "3. AKAR PALING LAST",
+      57.16,
+      "green",
+      9,
+      "ding"
+    ],
+    [
+      "4. DEKAT KIPAS / TINGKAP",
+      62.32,
+      "green",
+      10,
+      "ding"
+    ],
+    [
+      "KOMEN PETUA KORANG!",
+      72.08,
+      "yellow",
+      12,
+      "pop"
+    ]
+  ],
+  "keywords": [
+    "bawang",
+    "meleleh",
+    "sedih",
+    "serang",
+    "sulfur",
+    "pecah",
+    "enzim",
+    "gas",
+    "pedih",
+    "kelenjar",
+    "pertahanan",
+    "sejuk",
+    "tajam",
+    "tumpul",
+    "akar",
+    "last",
+    "kipas",
+    "tingkap",
+    "chef",
+    "relaks",
+    "petua",
+    "komen",
+    "follow",
+    "patutlah"
+  ],
+  "fx": {
+    "1": [
+      {
+        "type": "tears",
+        "at": [
+          [
+            0.36,
+            0.46
+          ],
+          [
+            0.53,
+            0.46
+          ]
+        ]
+      },
+      {
+        "type": "chop",
+        "at": [
+          0.5,
+          0.62
+        ],
+        "every": 0.45
+      }
+    ],
+    "2": [
+      {
+        "type": "tears",
+        "at": [
+          [
+            0.86,
+            0.39
+          ]
+        ],
+        "every": 0.6,
+        "sniff": false
+      },
+      {
+        "type": "gas",
+        "at": [
+          0.42,
+          0.62
+        ],
+        "dir": [
+          1,
+          -0.6
+        ]
+      }
+    ],
+    "3": [
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.33,
+            0.42
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.64,
+            0.4
+          ]
+        ]
+      }
+    ],
+    "4": [
+      {
+        "type": "chop",
+        "at": [
+          0.5,
+          0.2
+        ],
+        "every": 0.7
+      },
+      {
+        "type": "drops",
+        "at": [
+          [
+            0.52,
+            0.36
+          ],
+          [
+            0.6,
+            0.4
+          ]
+        ],
+        "color": "#f2c94c"
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.32,
+            0.2
+          ],
+          [
+            0.62,
+            0.22
+          ]
+        ]
+      }
+    ],
+    "5": [
+      {
+        "type": "gas",
+        "at": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.3,
+            0.2
+          ],
+          [
+            0.7,
+            0.24
+          ]
+        ]
+      }
+    ],
+    "6": [
+      {
+        "type": "gas",
+        "at": [
+          0.66,
+          0.63
+        ],
+        "dir": [
+          -0.4,
+          -1
+        ]
+      },
+      {
+        "type": "tears",
+        "at": [
+          [
+            0.44,
+            0.38
+          ],
+          [
+            0.6,
+            0.38
+          ]
+        ]
+      }
+    ],
+    "7": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.52,
+            0.43
+          ]
+        ],
+        "size": [
+          0.64,
+          0.17
+        ],
+        "period": 2.4,
+        "skin": "#e9c7a6"
+      },
+      {
+        "type": "spray",
+        "at": [
+          0.37,
+          0.53
+        ],
+        "dir": [
+          1,
+          0.15
+        ]
+      },
+      {
+        "type": "spray",
+        "at": [
+          0.43,
+          0.6
+        ],
+        "dir": [
+          1,
+          -0.1
+        ]
+      }
+    ],
+    "8": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.396,
+            0.368
+          ],
+          [
+            0.568,
+            0.368
+          ]
+        ]
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.52,
+            0.52
+          ],
+          [
+            0.7,
+            0.5
+          ]
+        ]
+      }
+    ],
+    "9": [
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.42,
+            0.22
+          ],
+          [
+            0.6,
+            0.18
+          ]
+        ]
+      },
+      {
+        "type": "gas",
+        "at": [
+          0.4,
+          0.55
+        ]
+      }
+    ],
+    "10": [
+      {
+        "type": "ping",
+        "at": [
+          0.83,
+          0.47
+        ]
+      },
+      {
+        "type": "chop",
+        "at": [
+          0.18,
+          0.45
+        ],
+        "every": 0.6
+      }
+    ],
+    "11": [
+      {
+        "type": "chop",
+        "at": [
+          0.52,
+          0.66
+        ],
+        "every": 0.5
+      },
+      {
+        "type": "gas",
+        "at": [
+          0.5,
+          0.66
+        ],
+        "dir": [
+          0.7,
+          -1
+        ]
+      }
+    ],
+    "12": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.38,
+            0.366
+          ],
+          [
+            0.565,
+            0.367
+          ]
+        ]
+      },
+      {
+        "type": "chop",
+        "at": [
+          0.6,
+          0.6
+        ],
+        "every": 0.25
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.92,
+            0.45
+          ],
+          [
+            0.82,
+            0.43
+          ]
+        ]
+      }
+    ],
+    "13": [
+      {
+        "type": "blink",
+        "eyes": [
+          [
+            0.36,
+            0.36
+          ],
+          [
+            0.54,
+            0.36
+          ]
+        ]
+      },
+      {
+        "type": "sparkle",
+        "at": [
+          [
+            0.86,
+            0.27
+          ]
+        ]
+      }
+    ]
+  }
+}

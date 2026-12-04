@@ -1,0 +1,5 @@
+.hyperframes/
+node_modules/
+renders/.*
+renders/work-*
+renders/kenapa-bawang-menangis.mp4

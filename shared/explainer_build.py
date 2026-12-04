@@ -1,57 +1,50 @@
 #!/usr/bin/env python3
-"""Build index.html + assets/sfx.wav for the 'Jangan Basuh Telur' explainer.
+"""Shared builder for the cartoon-explainer videos.
 
-Inputs : assets/words.json (ElevenLabs Scribe word timings), assets/scenes/sNN.png
-Outputs: index.html, assets/sfx.wav
-Run    : python3 scripts/build.py   (from the project root)
+Usage : python3 shared/explainer_build.py <project_dir>
+Reads : <project>/config.json, <project>/assets/words.json (ElevenLabs Scribe),
+        <project>/assets/scenes/sNN.png, <project>/assets/bgm.mp3 (optional)
+Writes: <project>/index.html, <project>/assets/sfx.wav
 """
 import json
-import math
 import re
+import sys
 import wave
 from html import escape
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fx import FX_CSS, build_scene_fx  # noqa: E402
+
+ROOT = Path(sys.argv[1]).resolve()
+CFG = json.loads((ROOT / "config.json").read_text())
 WORDS = json.loads((ROOT / "assets/words.json").read_text())["words"]
 WORDS = [w for w in WORDS if w.get("type", "word") == "word"]
-TOTAL = 76.0  # VO ends at 75.04s
+TOTAL = float(CFG["total"])
 
-# ---------------------------------------------------------------- scenes
 # start of each scene = start time of its first spoken word (minus a hair)
-SCENE_FIRST_WORD = [0, 17, 25, 38, 52, 65, 75, 87, 102, 116, 132, 140, 155, 163]
+SCENE_FIRST_WORD = CFG["scene_first_words"]
 scene_starts = [0.0] + [round(WORDS[i]["start"] - 0.1, 2) for i in SCENE_FIRST_WORD[1:]]
 SCENES = []
 for n, st in enumerate(scene_starts):
     en = scene_starts[n + 1] if n + 1 < len(scene_starts) else TOTAL
     SCENES.append({"img": f"assets/scenes/s{n + 1:02d}.png", "start": st, "end": en})
 
-# ---------------------------------------------------------------- stickers
-# (text, time, style, scene index, sfx)
-STICKERS = [
-    ("SALAH!", 7.44, "red", 1, "buzz"),
-    ("BERIBU-RIBU LIANG", 15.9, "yellow", 2, "pop"),
-    ("BLOOM / KUTIKEL", 22.7, "yellow", 3, "pop"),
-    ("KUMAN TAK BOLEH MASUK", 27.9, "green", 4, "pop"),
-    ("LAPISAN HILANG!", 34.45, "red", 5, "buzz"),
-    ("KUMAN MERESAP MASUK", 37.25, "red", 6, "pop"),
-    ("AIR SEJUK = LAGI TERUK", 41.55, "blue", 7, "buzz"),
-    ("✔ LAP KERING JE", 49.34, "green", 8, "ding"),
-    ("✔ BASUH TIME NAK MASAK", 53.18, "green", 9, "ding"),
-    ("TIRUS KE BAWAH ↓", 59.34, "yellow", 10, "pop"),
-    ("✖ JANGAN KAT PINTU", 61.5, "red", 11, "buzz"),
-    ("KOMEN KAT BAWAH!", 71.66, "yellow", 13, "pop"),
-]
+# stickers: [text, time, style, scene index, sfx]
+STICKERS = [tuple(s) for s in CFG["stickers"]]
+KEYWORDS = set(CFG["keywords"])
+FOLLOW_AT = float(CFG["follow_at"])
+SHAKE = CFG.get("shake")  # [scene_number, time]
+HAS_BGM = (ROOT / "assets/bgm.mp3").exists()
 
-KEYWORDS = {
-    "telur", "basuh", "rajin", "rosak", "liang", "halus", "pelindung", "bloom",
-    "kutikel", "salmonella", "kuman", "hilang", "gosok", "terbuka", "meresap",
-    "sejuk", "mengecut", "kotor", "lap", "kering", "tisu", "masak", "suam",
-    "tirus", "bawah", "pintu", "berubah", "komen", "follow", "beribu-ribu",
-    "patutlah",
-}
+# ---------------------------------------------------------------- life layer (fx)
+FX = CFG.get("fx", {})
+for i, sc in enumerate(SCENES):
+    sid = f"sc{i + 1:02d}"
+    h, j, s_ = build_scene_fx(sid, i + 1, sc["start"], sc["end"], ROOT / sc["img"], FX.get(str(i + 1), []))
+    sc["fx_html"], sc["fx_js"], sc["fx_sfx"] = h, j, s_
 
 
 def norm(t):
@@ -125,6 +118,79 @@ def buzz(d=0.38):
     return s * a * 0.22
 
 
+def noise_band(n, a):
+    """one-pole smoothed noise; a in (0,1], smaller = darker"""
+    x = rng.standard_normal(n)
+    out = np.empty(n)
+    acc = 0.0
+    for j in range(n):
+        acc += a * (x[j] - acc)
+        out[j] = acc
+    return out
+
+
+def chop(d=0.16):
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    thump = np.sin(2 * np.pi * (180 - 400 * t) * t) * env_exp(n, 30)
+    click = rng.standard_normal(n) * env_exp(n, 160) * 0.6
+    return (thump * 0.8 + click) * 0.6
+
+
+def sniff(d=0.32):
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    s = noise_band(n, 0.35) - noise_band(n, 0.05)
+    return s * np.sin(np.pi * t / d) ** 1.5 * 0.9
+
+
+def hiss(d=1.1):
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    s = rng.standard_normal(n) - noise_band(n, 0.2)
+    return s * np.sin(np.pi * t / d) ** 2 * 0.12
+
+
+def spray(d=0.6):
+    return hiss(d) * 1.4
+
+
+def twinkle():
+    out = np.zeros(int(SR * 0.5))
+    for k, fr in enumerate((2093, 2637, 3136)):
+        n = int(SR * 0.25)
+        t = np.arange(n) / SR
+        i = int(SR * 0.07 * k)
+        out[i:i + n] += np.sin(2 * np.pi * fr * t) * env_exp(n, 18) * 0.18
+    return out
+
+
+def boop(d=0.18):
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    ph = 2 * np.pi * np.cumsum(660 - 900 * t) / SR
+    return np.sin(ph) * env_exp(n, 14) * 0.35
+
+
+def plip(d=0.08):
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    ph = 2 * np.pi * np.cumsum(1500 - 9000 * t) / SR
+    return np.sin(ph) * env_exp(n, 45) * 0.3
+
+
+def crackle(d=0.25):
+    n = int(SR * d)
+    out = np.zeros(n)
+    for k in range(5):
+        i = int(rng.random() * (n - 800))
+        out[i:i + 800] += rng.standard_normal(800) * env_exp(800, 400) * 0.35
+    return out
+
+
+FX_SOUNDS = {"chop": chop, "sniff": sniff, "hiss": hiss, "spray": spray, "twinkle": twinkle,
+             "boop": boop, "plip": plip, "crackle": crackle}
+
 track = np.zeros(int(SR * TOTAL) + SR)
 
 
@@ -138,7 +204,10 @@ for sc in SCENES[1:]:
 place(pop(), 0.15)
 for text, at, style, si, sfx in STICKERS:
     place({"pop": pop, "ding": ding, "buzz": buzz}[sfx](), at)
-place(pop(), 72.8)  # follow button
+place(pop(), FOLLOW_AT)  # follow button
+for sc in SCENES:
+    for kind, at in sc["fx_sfx"]:
+        place(FX_SOUNDS[kind](), at)
 peak = np.max(np.abs(track)) or 1
 track = (track / peak * 0.85 * 32767).astype(np.int16)
 with wave.open(str(ROOT / "assets/sfx.wav"), "wb") as wf:
@@ -161,9 +230,11 @@ for i, sc in enumerate(SCENES):
     scene_html.append(
         f'      <section id="{sid}" class="clip scene" data-start="{f(sc["start"])}" '
         f'data-duration="{f(dur)}" data-track-index="1">\n'
-        f'        <div id="{sid}-kb" class="kb"><img src="{sc["img"]}" alt="" /></div>\n'
+        f'        <div id="{sid}-kb" class="kb"><img id="{sid}-img" src="{sc["img"]}" alt="" />'
+        + "".join(sc["fx_html"]) + "</div>\n"
         f"      </section>"
     )
+    js.extend(sc["fx_js"])
     drift = 28 if i % 2 == 0 else -28
     js.append(
         f'tl.fromTo("#{sid}-kb", {{scale: 1.14, x: 0}}, {{scale: 1.02, duration: 0.38, ease: "power3.out"}}, {f(sc["start"])});'
@@ -173,8 +244,10 @@ for i, sc in enumerate(SCENES):
     )
 
 # shake on SALAH!
-js.append('tl.fromTo("#sc02-kb", {rotation: 0}, {rotation: 1.6, duration: 0.05, yoyo: true, repeat: 7, ease: "none"}, 7.44);')
-js.append('tl.set("#sc02-kb", {rotation: 0}, 7.9);')
+if SHAKE:
+    sk = f"#sc{SHAKE[0]:02d}-kb"
+    js.append(f'tl.fromTo("{sk}", {{rotation: 0}}, {{rotation: 1.6, duration: 0.05, yoyo: true, repeat: 7, ease: "none"}}, {f(SHAKE[1])});')
+    js.append(f'tl.set("{sk}", {{rotation: 0}}, {f(SHAKE[1] + 0.46)});')
 
 for i, c in enumerate(caps):
     cid = f"cap{i:03d}"
@@ -210,16 +283,22 @@ for i, (text, at, style, si, sfx) in enumerate(STICKERS):
 # hook banner + follow button
 js.append('tl.fromTo("#hook-in", {scale: 0, rotation: -10}, {scale: 1, rotation: -3, duration: 0.4, ease: "back.out(2)"}, 0.15);')
 js.append('tl.to("#hook-in", {scale: 1.05, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut"}, 0.6);')
-js.append('tl.fromTo("#follow-in", {scale: 0, y: 60}, {scale: 1, y: 0, duration: 0.4, ease: "back.out(2.5)"}, 72.8);')
-js.append('tl.to("#follow-in", {scale: 1.08, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut"}, 73.3);')
+js.append('tl.fromTo("#follow-in", {scale: 0, y: 60}, {scale: 1, y: 0, duration: 0.4, ease: "back.out(2.5)"}, ' + f(FOLLOW_AT) + ');')
+js.append('tl.to("#follow-in", {scale: 1.08, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut"}, ' + f(FOLLOW_AT + 0.5) + ');')
 js.append('tl.fromTo("#mascot-wave", {opacity: 0}, {opacity: 0, duration: 0.01}, 0);')
+
+BGM_TAG = (
+    f'\n      <audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="{f(TOTAL)}" '
+    f'data-track-index="12" data-volume="{CFG.get("bgm_volume", 0.16)}"></audio>'
+    if HAS_BGM else ""
+)
 
 html = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Jangan Basuh Telur</title>
+    <title>{escape(CFG['title'])}</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       @font-face {{
@@ -247,6 +326,7 @@ html = f"""<!doctype html>
       .scene {{ position: absolute; inset: 0; overflow: hidden; background: var(--ground); }}
       .kb {{ position: absolute; inset: 0; transform-origin: 50% 45%; }}
       .kb img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+{FX_CSS}
       .cap {{
         position: absolute; left: 60px; right: 60px; top: 1150px; height: 300px;
         display: flex; align-items: center; justify-content: center;
@@ -300,15 +380,15 @@ html = f"""<!doctype html>
       data-width="1080" data-height="1920">
 {chr(10).join(scene_html)}
       <div id="hook" class="clip" data-start="0" data-duration="{f(SCENES[0]['end'])}" data-track-index="4">
-        <div id="hook-in">TELUR TAK BOLEH<span class="red">BASUH?!</span></div>
+        <div id="hook-in">{escape(CFG["hook"][0])}<span class="red">{escape(CFG["hook"][1])}</span></div>
       </div>
 {chr(10).join(stk_html)}
-      <div id="follow" class="clip" data-start="72.8" data-duration="{f(TOTAL - 72.8)}" data-track-index="5">
+      <div id="follow" class="clip" data-start="{f(FOLLOW_AT)}" data-duration="{f(TOTAL - FOLLOW_AT)}" data-track-index="5">
         <div id="follow-in">+ FOLLOW</div>
       </div>
 {chr(10).join(cap_html)}
       <audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="{f(TOTAL)}" data-track-index="10" data-volume="1"></audio>
-      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{f(TOTAL)}" data-track-index="11" data-volume="0.55"></audio>
+      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{f(TOTAL)}" data-track-index="11" data-volume="0.55"></audio>{BGM_TAG}
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
